@@ -1,12 +1,16 @@
-# CityRoute
+# CityRoute · Original routing backend
 
-CityRoute is an open-source last-mile delivery routing backend built with Python, FastAPI, Docker, Redis, OSMnx, NetworkX, scikit-learn, NetworkX, and OpenStreetMap road-network data.
+**[CityRoute V3](https://github.com/anuushka-dev/CityRoute-V3)** is the current version. For the React dashboard, bundled Kanpur graph and latest setup instructions, start with the [V3 quick start](https://github.com/anuushka-dev/CityRoute-V3/blob/main/QUICKSTART.md).
 
-Current status: **Tier 3 Phase 9 local evidence complete — LNS optimization, Hungarian dispatch assignment, dispatch integration hardening, source-Dijkstra service-path readiness, and cache-contract evidence. Docker final verification is pending.**
+This repository records the original Python and FastAPI backend. It traces the work from importing OpenStreetMap data and snapping coordinates to road nodes through shortest paths, distance matrices, route optimization and multi-driver assignment.
 
-CityRoute is being built phase-by-phase with evidence-backed engineering gates. Phase 1 created the FastAPI and Docker foundation. Phase 2 added real graph loading, GraphML persistence, GPS validation, graph metadata, node snapping, and BallTree-based snap optimization. Phase 3 added custom A* routing from scratch. Phase 4 added Bidirectional A* comparison. Phase 5 added the `/matrix` service, Redis cache integration, and source-wise Dijkstra optimization for larger matrices. Phase 6 added Greedy multi-stop ordering. Phase 7 added 2-Opt route improvement. Phase 7.1 added accepted cache telemetry evidence. Phase 8 added LNS advanced route improvement through `/vrp/compare/advanced`. Phase 9 added Hungarian assignment dispatch through `/dispatch/compare` and local hardening evidence for source-Dijkstra service-path injection and cache-contract behavior.
+## Development record
 
-Strict production decision:
+Status at this milestone — **Tier 3 Phase 9 local evidence complete — LNS optimization, Hungarian dispatch assignment, dispatch integration hardening, source-Dijkstra service-path readiness, and cache-contract evidence. Docker final verification is pending.**
+
+Phase 1 created the FastAPI and Docker foundation. Phase 2 added real graph loading, GraphML persistence, GPS validation, graph metadata, node snapping, and BallTree-based snap optimization. Phase 3 added custom A* routing from scratch. Phase 4 added Bidirectional A* comparison. Phase 5 added the `/matrix` service, Redis cache integration, and source-wise Dijkstra optimization for larger matrices. Phase 6 added Greedy multi-stop ordering. Phase 7 added 2-Opt route improvement. Phase 7.1 added accepted cache telemetry evidence. Phase 8 added LNS advanced route improvement through `/vrp/compare/advanced`. Phase 9 added Hungarian assignment dispatch through `/dispatch/compare` and local hardening evidence for source-Dijkstra service-path injection and cache-contract behavior.
+
+Routing decisions at this milestone
 
 * `GET /route` remains normal A* because earlier evidence showed A* is faster overall for single-route production routing.
 * `GET /route/compare` retains Bidirectional A* for comparison and algorithm analysis.
