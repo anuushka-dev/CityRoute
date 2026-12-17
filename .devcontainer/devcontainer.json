@@ -1,0 +1,19 @@
+{
+  "name": "CityRoute API",
+  "forwardPorts": [
+    8010
+  ],
+  "portsAttributes": {
+    "8010": {
+      "label": "CityRoute API",
+      "onAutoForward": "notify"
+    },
+    "6379": {
+      "onAutoForward": "ignore"
+    }
+  },
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "postStartCommand": "redis-cli -h 127.0.0.1 ping 2>/dev/null | grep -q PONG || redis-server --bind 127.0.0.1 --save '' --appendonly no --dir /tmp --daemonize yes"
+}

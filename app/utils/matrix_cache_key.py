@@ -22,7 +22,7 @@ def _normalize_graph_identity(graph_identity: str) -> str:
     if not graph_identity:
         return "unknown_graph"
 
-    return Path(str(graph_identity)).name.replace("\\", "/")
+    return Path(str(graph_identity).replace("\\", "/")).name
 
 
 def _normalize_location(location: MatrixLocation) -> dict[str, object]:

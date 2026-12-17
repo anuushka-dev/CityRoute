@@ -12,6 +12,7 @@ from app.api.matrix import router as matrix_router
 from app.api.route import router as route_router
 from app.api.vrp import router as vrp_router
 from app.config import settings
+from app.observability.metrics import metrics_endpoint, metrics_middleware
 from app.services.graph_service import load_or_download_graph
 from app.utils.logger import get_logger, setup_logging
 
@@ -95,6 +96,8 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+app.middleware("http")(metrics_middleware)
+app.add_api_route("/metrics", metrics_endpoint, methods=["GET"], include_in_schema=False)
 app.include_router(health_router, tags=["Health"])
 app.include_router(graph_router, tags=["Graph"])
 app.include_router(route_router, tags=["Route"])
@@ -111,6 +114,7 @@ def root():
         "version": "0.1.0",
         "docs": "/docs",
         "health": "/health",
+        "metrics": "/metrics",
         "graph_stats": "/graph/stats",
         "route": "/route",
         "route_compare": "/route/compare",

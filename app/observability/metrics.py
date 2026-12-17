@@ -50,12 +50,12 @@ SNAP_INDEX_LOADED = Gauge(
 
 def _route_template(request: Request) -> str:
     """Return the matched route pattern (e.g. '/route/compare') to keep label
-    cardinality bounded. Falls back to the raw path, then 'unmatched'."""
+    cardinality bounded. Group unmatched paths to avoid logging arbitrary URLs."""
     route = request.scope.get("route")
     path_format = getattr(route, "path_format", None) or getattr(route, "path", None)
     if path_format:
         return str(path_format)
-    return request.url.path or "unmatched"
+    return "unmatched"
 
 
 async def metrics_middleware(

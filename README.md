@@ -4,6 +4,18 @@
 
 This repository records the original Python and FastAPI backend. It traces the work from importing OpenStreetMap data and snapping coordinates to road nodes through shortest paths, distance matrices, route optimization and multi-driver assignment.
 
+## Run in GitHub Codespaces
+
+[Open CityRoute API in Codespaces](https://codespaces.new/anuushka-dev/CityRoute). Choose `main`, click **Create codespace**, then open **Terminal → New Terminal** and run this from the repository root.
+
+```sh
+bash .devcontainer/run.sh
+```
+
+When the server is ready, open **Ports → 8010 → Open in Browser**. Add `/docs` to the forwarded address. Expand **GET /route**, click **Try it out** and use `26.44, 80.30` for the start and `26.45, 80.35` for the end. Expect about **6.43 km** on the bundled Kanpur graph. The container starts a local Redis cache. Check `/health` and `/metrics` for service status.
+
+Press **Ctrl+C** to stop the server. Save your changes and [stop the codespace](https://github.com/codespaces) to end compute usage.
+
 ## Development record
 
 Status at this milestone — **Tier 3 Phase 9 local evidence complete — LNS optimization, Hungarian dispatch assignment, dispatch integration hardening, source-Dijkstra service-path readiness, and cache-contract evidence. Docker final verification is pending.**
